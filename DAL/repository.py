@@ -1,12 +1,9 @@
 # لایه DAL فایل repository
-from sqlalchemy import create_engine,select,insert,delete,text,join,and_
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy import select,insert,delete,text,join,and_
 from BE.mojodiatha import student_language,Student,Language,Ostad
+from database import SessionLocal
 
-engine=create_engine("sqlite:///Akademi.db")
-
-session1=sessionmaker(bind=engine)
-session2=session1()
+session2 = SessionLocal()
 
 class Repository:
     def Create(self,obj):

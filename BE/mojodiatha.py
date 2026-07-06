@@ -1,8 +1,9 @@
 # لایه BE فایل mojodiatha
-from sqlalchemy import create_engine,Column,String,Integer,ForeignKey,Table
+from sqlalchemy import Column,String,Integer,ForeignKey,Table
 from sqlalchemy.orm import declarative_base,relationship
+from database import engine
 Base=declarative_base()
-engine=create_engine("sqlite:///Akademi.db")
+
 
 student_language=Table(
     "student_language",
