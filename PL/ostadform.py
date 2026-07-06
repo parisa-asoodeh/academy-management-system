@@ -6,8 +6,10 @@ from tkinter import messagebox
 from BLL.blLang import BLLanguage
 from BE.mojodiatha import Language,Ostad
 from BLL.blostad import BlOstad
+from PL.base_form import BaseForm
 
-class OstadForm:
+
+class OstadForm(BaseForm):
     def __init__(self):
         self.dic={
             "bg": "#242423",
@@ -17,9 +19,6 @@ class OstadForm:
         }
         self.mainfont = font.Font(family="B Nazanin", size=16, weight="bold")
 
-    def clear_contentframe(self, contentframe):
-        for item in contentframe.winfo_children():
-            item.destroy()
 
     def show_ostadform(self,contentframe):
         self.clear_contentframe(contentframe)

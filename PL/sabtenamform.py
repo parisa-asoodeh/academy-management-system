@@ -8,8 +8,10 @@ from BLL.blstud import BlStud
 from BLL.blostad import BlOstad
 from BE.mojodiatha import Language,Ostad,Student,student_language
 from BLL.blsabtenam import BlSabtenam
+from PL.base_form import BaseForm
 
-class SabtenamForm:
+
+class SabtenamForm(BaseForm):
     def __init__(self):
         self.dic = {
             "bg": "#242423",
@@ -19,9 +21,6 @@ class SabtenamForm:
         }
         self.mainfont = font.Font(family="B Nazanin", size=16, weight="bold")
 
-    def clear_contentframe(self, contentframe):
-        for item in contentframe.winfo_children():
-            item.destroy()
 
     def show_sabtenam(self,contentframe):
         self.clear_contentframe(contentframe)

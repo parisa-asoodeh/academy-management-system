@@ -7,9 +7,10 @@ from BE.mojodiatha import Language,Ostad,Student,student_language
 from BLL.blLang import BLLanguage
 # from BLL.blsabtenam import BlSabtenam
 from BLL.bl_gozaresh import BL_Gozaresh
+from PL.base_form import BaseForm
 
 
-class GozareshForm:
+class GozareshForm(BaseForm):
     def __init__(self):
         self.dic = {
             "bg": "#242423",
@@ -18,10 +19,6 @@ class GozareshForm:
             "height": 3
         }
         self.mainfont = font.Font(family="B Nazanin", size=16, weight="bold")
-
-    def clear_contentframe(self, contentframe):
-        for item in contentframe.winfo_children():
-            item.destroy()
 
 
     def show_gozaresh(self,contentframe):

@@ -5,8 +5,10 @@ from tkinter import messagebox
 from tkinter import font
 from BE.mojodiatha import Language
 from BLL.blLang import BLLanguage
+from PL.base_form import BaseForm
 
-class LanguageForm:
+
+class LanguageForm(BaseForm):
     def __init__(self):
         self.dic={
             "bg": "#242423",
@@ -18,9 +20,6 @@ class LanguageForm:
         self.select_id=None
         # self.tblzaban=None
 
-    def clear_contentframe(self,contentframe):
-        for item in contentframe.winfo_children():
-            item.destroy()
 
     def show_zabanform(self,contentframe):
         self.clear_contentframe(contentframe)
