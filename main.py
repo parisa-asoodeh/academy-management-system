@@ -5,6 +5,6 @@ from PL.mainForm import MainApp
 screen=Tk()
 screen.geometry("1900x980+1+5")
 screen.configure(bg="blue")
-screen.title("آکادمی استاد مدحج")
+screen.title("آکادمی برنامه نویسی")
 MainApp(screen)
 screen.mainloop()
