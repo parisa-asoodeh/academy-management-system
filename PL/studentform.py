@@ -22,37 +22,39 @@ class StudForm(BaseForm):
 
     def show_studframe(self,contentframe):
         self.clear_contentframe(contentframe)
-        Label(contentframe, text="به فرم ثبت دانشجو خوش آمدید", **self.dic, font=self.mainfont).pack(pady=5)
+        Label(contentframe, text="< فرم ثبت دانشجو >", **self.dic, font=self.mainfont).pack(pady=0.01)
 
-        self.form_frame = Frame(contentframe, bg="#F5CB5C", width=750, height=500)
-        self.form_frame.pack(pady=5)
+        self.form_frame = Frame(contentframe, bg="#F5CB5C", width=900, height=600)
+        self.form_frame.pack(pady=1)
 
-        Label(self.form_frame, text="شماره ملی", fg="#242423", bg="#F5CB5C", font=self.mainfont).place(relx=0.57,rely=0.02)
+
+
+        Label(self.form_frame, text="شماره ملی", fg="#242423", bg="#F5CB5C", font=self.mainfont).place(relx=0.35,rely=0.02)
         self.scodemeli_val = StringVar()
         self.tscodemeli = Entry(self.form_frame, font=self.mainfont, fg="#242423", bg="#CFDBD5", justify=RIGHT,textvariable=self.scodemeli_val)
-        self.tscodemeli.place(relx=0.3, rely=0.02)
+        self.tscodemeli.place(relx=0.15, rely=0.02)
 
-        Label(self.form_frame, text="نام دانشجو", fg="#242423", bg="#F5CB5C", font=self.mainfont).place(relx=0.57,rely=0.11)
+        Label(self.form_frame, text="نام دانشجو", fg="#242423", bg="#F5CB5C", font=self.mainfont).place(relx=0.75,rely=0.02)
         self.snameval = StringVar()
         self.tsname = Entry(self.form_frame, font=self.mainfont, fg="#242423", bg="#CFDBD5", justify=RIGHT,textvariable=self.snameval)
-        self.tsname.place(relx=0.3, rely=0.11)
+        self.tsname.place(relx=0.55, rely=0.02)
 
-        Label(self.form_frame, text="سن دانشجو", fg="#242423", bg="#F5CB5C", font=self.mainfont).place(relx=0.57,rely=0.21)
+        Label(self.form_frame, text="سن دانشجو", fg="#242423", bg="#F5CB5C", font=self.mainfont).place(relx=0.75,rely=0.12)
         self.sageval = StringVar()
         self.tsage = Entry(self.form_frame, font=self.mainfont, fg="#242423", bg="#CFDBD5", justify=RIGHT,textvariable=self.sageval)
-        self.tsage.place(relx=0.3, rely=0.21)
+        self.tsage.place(relx=0.55, rely=0.12)
 
-        Label(self.form_frame, text="شماره تماس", fg="#242423", bg="#F5CB5C", font=self.mainfont).place(relx=0.57,rely=0.3)
+        Label(self.form_frame, text="شماره تماس", fg="#242423", bg="#F5CB5C", font=self.mainfont).place(relx=0.35,rely=0.12)
         self.sphoneval = StringVar()
         self.tphone = Entry(self.form_frame, font=self.mainfont, fg="#242423", bg="#CFDBD5", justify=RIGHT,textvariable=self.sphoneval)
-        self.tphone.place(relx=0.3, rely=0.3)
+        self.tphone.place(relx=0.15, rely=0.12)
 
-        Button(self.form_frame, text="ثبت", font=self.mainfont, bg="#242423", fg="#F5CB5C", width=13,command=self.onclick_sabt).place(relx=0.05, rely=0.4)
-        Button(self.form_frame, text="ویرایش", font=self.mainfont, bg="#242423", fg="#F5CB5C", width=13,command=self.onclick_update).place(relx=0.37, rely=0.4)
-        Button(self.form_frame, text="حذف", font=self.mainfont, bg="#242423", fg="#F5CB5C", width=13,command=self.onclick_DeleteStud).place(relx=0.68, rely=0.4)
+        Button(self.form_frame, text="ثبت", font=self.mainfont, bg="#242423", fg="#F5CB5C", width=13,command=self.onclick_sabt).place(relx=0.11, rely=0.25)
+        Button(self.form_frame, text="ویرایش", font=self.mainfont, bg="#242423", fg="#F5CB5C", width=13,command=self.onclick_update).place(relx=0.37, rely=0.25)
+        Button(self.form_frame, text="حذف", font=self.mainfont, bg="#242423", fg="#F5CB5C", width=13,command=self.onclick_DeleteStud).place(relx=0.63, rely=0.25)
 
-        self.tblstud = ttk.Treeview(self.form_frame, columns=("phone", "age", "sname", "meli","code"), show="headings",height=14)
-        self.tblstud.place(relx=0.05, rely=0.53)
+        self.tblstud = ttk.Treeview(self.form_frame, columns=("phone", "age", "sname", "meli","code"), show="headings",height=8)
+        self.tblstud.place(relx=0.11, rely=0.4)
         self.tblstud.column("phone", width=200, anchor=CENTER)
         self.tblstud.heading("phone", text="تلفن")
         self.tblstud.column("age", width=80, anchor=CENTER)

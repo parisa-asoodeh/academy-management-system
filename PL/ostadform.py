@@ -23,33 +23,33 @@ class OstadForm(BaseForm):
     def show_ostadform(self,contentframe):
         self.clear_contentframe(contentframe)
 
-        Label(contentframe,text="به فرم ثبت اساتید خوش آمدید",**self.dic,font=self.mainfont).pack(pady=5)
+        Label(contentframe,text="< فرم ثبت اساتید >",**self.dic,font=self.mainfont).pack(pady=5)
 
-        self.form_frame = Frame(contentframe, bg="#F5CB5C", width=750, height=500)
+        self.form_frame = Frame(contentframe, bg="#F5CB5C", width=900, height=600)
         self.form_frame.pack(pady=5)
 
-        Label(self.form_frame, text="نام استاد", fg="#242423", bg="#F5CB5C", font=self.mainfont).place(relx=0.57, rely=0.05)
+        Label(self.form_frame, text="نام استاد", fg="#242423", bg="#F5CB5C", font=self.mainfont).place(relx=0.71, rely=0.04)
         self.tostadval = StringVar()
         self.toname = Entry(self.form_frame, font=self.mainfont, fg="#242423", bg="#CFDBD5", justify=RIGHT,textvariable=self.tostadval)
-        self.toname.place(relx=0.3, rely=0.05)
+        self.toname.place(relx=0.52, rely=0.04)
 
-        Label(self.form_frame, text="تخصص", fg="#242423", bg="#F5CB5C", font=self.mainfont).place(relx=0.57,rely=0.14)
+        Label(self.form_frame, text="تخصص", fg="#242423", bg="#F5CB5C", font=self.mainfont).place(relx=0.71,rely=0.14)
         self.tespval = StringVar()
         self.tespname = Entry(self.form_frame, font=self.mainfont, fg="#242423", bg="#CFDBD5", justify=RIGHT,textvariable=self.tespval)
-        self.tespname.place(relx=0.3, rely=0.14)
+        self.tespname.place(relx=0.52, rely=0.14)
 
-        Label(self.form_frame, text="زبان مورد نظر را انتخاب کنید", fg="#242423", bg="#F5CB5C", font=self.mainfont).place(relx=0.57,rely=0.23)
+        Label(self.form_frame, text="زبان مورد نظر را انتخاب کنید", fg="#242423", bg="#F5CB5C", font=self.mainfont).place(relx=0.12,rely=0.044)
         b=BLLanguage()
         zaban=b.SelectALL(Language)
         self.combolanguage=ttk.Combobox(self.form_frame,values=[item.name for item in zaban],font=self.mainfont,state="readonly")
-        self.combolanguage.place(relx=0.3,rely=0.23)
+        self.combolanguage.place(relx=0.15,rely=0.12)
 
-        Button(self.form_frame, text="ثبت", font=self.mainfont, bg="#242423", fg="#F5CB5C", width=13,command=self.onclick_sabt).place(relx=0.05, rely=0.35)
-        Button(self.form_frame, text="ویرایش", font=self.mainfont, bg="#242423", fg="#F5CB5C", width=13,command=self.onclick_update).place(relx=0.37, rely=0.35)
-        Button(self.form_frame, text="حذف", font=self.mainfont, bg="#242423", fg="#F5CB5C", width=13,command=self.onclick_del).place(relx=0.68, rely=0.35)
+        Button(self.form_frame, text="ثبت", font=self.mainfont, bg="#242423", fg="#F5CB5C", width=13,command=self.onclick_sabt).place(relx=0.11, rely=0.26)
+        Button(self.form_frame, text="ویرایش", font=self.mainfont, bg="#242423", fg="#F5CB5C", width=13,command=self.onclick_update).place(relx=0.37, rely=0.26)
+        Button(self.form_frame, text="حذف", font=self.mainfont, bg="#242423", fg="#F5CB5C", width=13,command=self.onclick_del).place(relx=0.63, rely=0.26)
 
-        self.tableostad = ttk.Treeview(self.form_frame, columns=("zaban", "esp", "nameostad", "id"), show="headings", height=14)
-        self.tableostad.place(relx=0.07, rely=0.5)
+        self.tableostad = ttk.Treeview(self.form_frame, columns=("zaban", "esp", "nameostad", "id"), show="headings", height=8)
+        self.tableostad.place(relx=0.11, rely=0.4)
         self.tableostad.column("id", width=70, anchor=CENTER)
         self.tableostad.heading("id", text="کد")
         self.tableostad.column("nameostad", width=200, anchor=CENTER)

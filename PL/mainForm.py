@@ -14,7 +14,7 @@ class MainApp:
     dic={
         "bg":"#242423",
         "fg":"#F5CB5C",
-        "width":30,
+        "width":18,
         "height":3
     }
     def __init__(self,screen):
@@ -30,8 +30,9 @@ class MainApp:
     def Create_Widget(self):
         self.mainframe=Frame(self.master,bg="#CFDBD5")
         self.mainframe.pack(fill=BOTH,expand=True)
-        self.menuframe=Frame(self.mainframe,bg="#F5CB5C",width=300)
+        self.menuframe=Frame(self.mainframe,bg="#F5CB5C",width=250)
         self.menuframe.pack(fill=Y,side=LEFT)
+        self.menuframe.pack_propagate(False)
         self.contentframe=Frame(self.mainframe,bg="#242423")
         self.contentframe.pack(side=RIGHT,expand=True,fill=BOTH)
 

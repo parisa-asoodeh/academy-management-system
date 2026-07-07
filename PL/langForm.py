@@ -26,25 +26,25 @@ class LanguageForm(BaseForm):
 
         Label(contentframe, text="< ثبت زبان جدید >", **self.dic, font=self.mainfont).pack(pady=20)
 
-        self.form_frame=Frame(contentframe,bg="#F5CB5C",width=750,height=500)
+        self.form_frame=Frame(contentframe,bg="#F5CB5C",width=750,height=550)
         self.form_frame.pack(pady=5)
 
-        Label(self.form_frame,text="نام زبان برنامه نویسی",fg="#242423",bg="#F5CB5C",font=self.mainfont).place(relx=0.53,rely=0.05)
+        Label(self.form_frame,text="نام زبان برنامه نویسی",fg="#242423",bg="#F5CB5C",font=self.mainfont).place(relx=0.63,rely=0.08)
 
         self.tzval=StringVar()
         self.tzname=Entry(self.form_frame,font=self.mainfont,fg="#242423",bg="#CFDBD5",justify=RIGHT,textvariable=self.tzval)
-        self.tzname.place(relx=0.3,rely=0.05)
+        self.tzname.place(relx=0.4,rely=0.08)
 
         self.rval=IntVar()
-        rwin=Radiobutton(self.form_frame,font=self.mainfont,value=1,text="تحت ویندوز",bg="#F5CB5C",variable=self.rval).place(relx=0.3,rely=0.15)
-        rweb=Radiobutton(self.form_frame,font=self.mainfont,value=2,text="تحت وب",bg="#F5CB5C",variable=self.rval).place(relx=0.5,rely=0.15)
+        rwin=Radiobutton(self.form_frame,font=self.mainfont,value=1,text="تحت ویندوز",bg="#F5CB5C",variable=self.rval).place(relx=0.2,rely=0.03)
+        rweb=Radiobutton(self.form_frame,font=self.mainfont,value=2,text="تحت وب",bg="#F5CB5C",variable=self.rval).place(relx=0.2,rely=0.11)
 
-        Button(self.form_frame,text="ثبت زبان",font=self.mainfont,bg="#242423",fg="#F5CB5C",width=13,command=self.onclick).place(relx=0.05,rely=0.3)
-        Button(self.form_frame, text="ویرایش زبان", font=self.mainfont, bg="#242423", fg="#F5CB5C", width=13,command=self.onclick_update).place(relx=0.37, rely=0.3)
-        Button(self.form_frame, text="حذف زبان", font=self.mainfont, bg="#242423", fg="#F5CB5C", width=13,command=self.onclick_delete).place(relx=0.68, rely=0.3)
+        Button(self.form_frame,text="ثبت زبان",font=self.mainfont,bg="#242423",fg="#F5CB5C",width=13,command=self.onclick).place(relx=0.05,rely=0.23)
+        Button(self.form_frame, text="ویرایش زبان", font=self.mainfont, bg="#242423", fg="#F5CB5C", width=13,command=self.onclick_update).place(relx=0.37, rely=0.23)
+        Button(self.form_frame, text="حذف زبان", font=self.mainfont, bg="#242423", fg="#F5CB5C", width=13,command=self.onclick_delete).place(relx=0.68, rely=0.23)
 
-        self.tblzaban=ttk.Treeview(self.form_frame,columns=("term","name","id"),show="headings",height=14)
-        self.tblzaban.place(relx=0.17,rely=0.5)
+        self.tblzaban=ttk.Treeview(self.form_frame,columns=("term","name","id"),show="headings",height=7)
+        self.tblzaban.place(relx=0.17,rely=0.4)
         self.tblzaban.column("id",width=80,anchor=CENTER)
         self.tblzaban.heading("id",text="کد")
         self.tblzaban.column("name", width=200, anchor=CENTER)

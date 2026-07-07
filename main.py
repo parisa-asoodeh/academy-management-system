@@ -3,7 +3,9 @@ from tkinter import *
 from PL.mainForm import MainApp
 
 screen=Tk()
-screen.geometry("1900x980+1+5")
+screen.iconbitmap("images/my_icon.ico")
+screen.geometry("1200x700+50+1")
+screen.resizable(False, False)
 screen.configure(bg="blue")
 screen.title("آکادمی برنامه نویسی")
 MainApp(screen)

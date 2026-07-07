@@ -1,3 +1,9 @@
 # Refactor Plan
 
-This document tracks planned refactoring tasks.
+Planned improvements:
+
+- Replace global database session.
+- Reduce duplicated CRUD logic.
+- Introduce a shared UI theme.
+- Improve naming consistency.
+- Add automated tests.

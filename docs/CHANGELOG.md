@@ -1,3 +1,12 @@
 # Changelog
 
-All notable changes to this project will be documented here.
+## v1.0.0
+
+### Added
+
+- Student management
+- Teacher management
+- Language management
+- Course registration
+- Reporting module
+- SQLite integration using SQLAlchemy
