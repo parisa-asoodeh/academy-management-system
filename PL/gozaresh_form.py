@@ -23,9 +23,9 @@ class GozareshForm(BaseForm):
 
     def show_gozaresh(self,contentframe):
         self.clear_contentframe(contentframe)
-        Label(contentframe, text="< فرم جستجو >", **self.dic, font=self.mainfont).pack(pady=5)
+        Label(contentframe, text="< فرم جستجو >", **self.dic, font=self.mainfont).pack(pady=1)
         form_frame = Frame(contentframe, bg="#F5CB5C", width=750, height=600)
-        form_frame.pack(pady=5)
+        form_frame.pack(pady=1)
 
         self.search_type=IntVar(form_frame)
         self.search_type.set(value=None)

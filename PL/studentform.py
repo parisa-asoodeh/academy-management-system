@@ -22,7 +22,7 @@ class StudForm(BaseForm):
 
     def show_studframe(self,contentframe):
         self.clear_contentframe(contentframe)
-        Label(contentframe, text="< فرم ثبت دانشجو >", **self.dic, font=self.mainfont).pack(pady=0.01)
+        Label(contentframe, text="< فرم ثبت دانشجو >", **self.dic, font=self.mainfont).pack(pady=0.1)
 
         self.form_frame = Frame(contentframe, bg="#F5CB5C", width=900, height=600)
         self.form_frame.pack(pady=1)
@@ -135,7 +135,7 @@ class StudForm(BaseForm):
             self.snameval.set(values[2])
             self.sageval.set(values[1])
             self.sphoneval.set(values[0])
-            
+
 
     def onclick_DeleteStud(self):
         if self.select_id is None:

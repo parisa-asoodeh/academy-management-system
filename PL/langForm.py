@@ -24,10 +24,10 @@ class LanguageForm(BaseForm):
     def show_zabanform(self,contentframe):
         self.clear_contentframe(contentframe)
 
-        Label(contentframe, text="< ثبت زبان جدید >", **self.dic, font=self.mainfont).pack(pady=20)
+        Label(contentframe, text="< ثبت زبان جدید >", **self.dic, font=self.mainfont).pack(pady=1)
 
         self.form_frame=Frame(contentframe,bg="#F5CB5C",width=750,height=550)
-        self.form_frame.pack(pady=5)
+        self.form_frame.pack(pady=1)
 
         Label(self.form_frame,text="نام زبان برنامه نویسی",fg="#242423",bg="#F5CB5C",font=self.mainfont).place(relx=0.63,rely=0.08)
 

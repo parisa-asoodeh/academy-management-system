@@ -23,10 +23,10 @@ class OstadForm(BaseForm):
     def show_ostadform(self,contentframe):
         self.clear_contentframe(contentframe)
 
-        Label(contentframe,text="< فرم ثبت اساتید >",**self.dic,font=self.mainfont).pack(pady=5)
+        Label(contentframe,text="< فرم ثبت اساتید >",**self.dic,font=self.mainfont).pack(pady=1)
 
         self.form_frame = Frame(contentframe, bg="#F5CB5C", width=900, height=600)
-        self.form_frame.pack(pady=5)
+        self.form_frame.pack(pady=1)
 
         Label(self.form_frame, text="نام استاد", fg="#242423", bg="#F5CB5C", font=self.mainfont).place(relx=0.71, rely=0.04)
         self.tostadval = StringVar()

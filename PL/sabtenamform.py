@@ -24,9 +24,9 @@ class SabtenamForm(BaseForm):
 
     def show_sabtenam(self,contentframe):
         self.clear_contentframe(contentframe)
-        Label(contentframe, text="< ثبت نام >", **self.dic, font=self.mainfont).pack(pady=5)
+        Label(contentframe, text="< ثبت نام >", **self.dic, font=self.mainfont).pack(pady=1)
         form_frame = Frame(contentframe, bg="#F5CB5C", width=850, height=600)
-        form_frame.pack(pady=5)
+        form_frame.pack(pady=1)
 
         Label(form_frame, text="نام دانشجو", fg="#242423", bg="#F5CB5C", font=self.mainfont).place(relx=0.78,rely=0.02)
         objbl_stud=BlStud()
