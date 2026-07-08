@@ -143,13 +143,22 @@ class OstadForm(BaseForm):
             return
         objbl_ostad=BlOstad()
         x=objbl_ostad.Del(Ostad,self.select_id)
-        if x:
-            messagebox.showinfo("نتیجه","با موفقیت ثبت شد")
+        if x == 1:
+            messagebox.showinfo("نتیجه", "با موفقیت حذف شد")
             self.load_table()
             self.tespval.set("")
             self.tostadval.set("")
             self.combolanguage.set("")
-        else:
-            messagebox.showwarning("توجه","رکورد یافت نشد")
 
+        elif x == 2:
+            messagebox.showwarning(
+                "توجه",
+                "این استاد قابل حذف نیست زیرا دانشجو برای دوره‌های او ثبت‌نام کرده است."
+            )
+
+        else:
+            messagebox.showwarning(
+                "توجه",
+                "رکورد یافت نشد."
+            )
         

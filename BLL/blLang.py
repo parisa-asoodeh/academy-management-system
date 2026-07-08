@@ -19,10 +19,15 @@ class BLLanguage:
         repose = Repository()
         return repose.Update(classname,id,**kwargs)
 
-    def Del(self,classname,id):
+    def Del(self, classname, id):
         repose = Repository()
-        x=repose.Delete(classname,id)
-        return x
+        lang = repose.ReadByid(classname, id)
+        if lang is None:
+            return 0
+        if lang.ostads:
+            return 2
+        repose.Delete(classname, id)
+        return 1
 
     def SelectByid(self,classname,id):
         repose = Repository()

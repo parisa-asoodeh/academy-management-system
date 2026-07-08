@@ -50,8 +50,7 @@ class Ostad(Base):
     language_id=Column(Integer,ForeignKey("zaban.id"))
 
     language=relationship("Language",back_populates="ostads")
-
-
+    students = relationship("Student",secondary=student_language,viewonly=True)
 
 
 

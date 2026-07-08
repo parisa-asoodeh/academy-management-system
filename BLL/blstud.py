@@ -44,9 +44,15 @@ class BlStud:
         else:
             return 4
 
-    def Del(self,classname,id):
-        repose=Repository()
-        return repose.Delete(classname,id)
+    def Del(self, classname, id):
+        repose = Repository()
+        student = repose.ReadByid(classname, id)
+        if student is None:
+            return 0
+        if student.languages:
+            return 2
+        repose.Delete(classname, id)
+        return 1
 
     def SelectById(self,classname,id):
         repose = Repository()

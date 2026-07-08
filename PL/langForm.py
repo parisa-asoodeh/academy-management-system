@@ -103,14 +103,24 @@ class LanguageForm(BaseForm):
             messagebox.showwarning("توجه","یک سطر را جهت حذف انتخاب کنید")
             return
         objbl=BLLanguage()
-        result=objbl.Del(Language,self.select_id)
-        if result:
-            messagebox.showinfo("نتیجه","با موفقیت حذف شد")
+        result = objbl.Del(Language, self.select_id)
+
+        if result == 1:
+            messagebox.showinfo("نتیجه", "با موفقیت حذف شد")
             self.tzval.set("")
             self.rval.set(value=1)
             self.Load_table()
+        elif result == 2:
+            messagebox.showwarning(
+                "توجه",
+                "این زبان قابل حذف نیست زیرا یک یا چند استاد به آن اختصاص داده شده‌اند."
+            )
         else:
-            messagebox.showerror("خطا","رکورد مورد نظر یافت نشد")
+            messagebox.showerror(
+                "خطا",
+                "رکورد مورد نظر یافت نشد."
+            )
+
 
     def onclick_update(self):
         if self.select_id is None:

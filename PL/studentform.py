@@ -135,6 +135,7 @@ class StudForm(BaseForm):
             self.snameval.set(values[2])
             self.sageval.set(values[1])
             self.sphoneval.set(values[0])
+            
 
     def onclick_DeleteStud(self):
         if self.select_id is None:
@@ -142,16 +143,24 @@ class StudForm(BaseForm):
             return
         objbl_stud = BlStud()
         x=objbl_stud.Del(Student,self.select_id)
-        if x:
-            messagebox.showinfo("صحیح","رکورد موردنظر حذف شد")
+        if x == 1:
+            messagebox.showinfo("صحیح", "رکورد موردنظر حذف شد")
             self.load_table()
             self.scodemeli_val.set("")
             self.snameval.set("")
             self.sageval.set("")
             self.sphoneval.set("")
             self.tscodemeli.focus_set()
+        elif x == 2:
+            messagebox.showwarning(
+                "توجه",
+                "این دانشجو قابل حذف نیست زیرا در یک یا چند دوره ثبت‌نام کرده است."
+            )
         else:
-            messagebox.showwarning("توجه","رکورد مورد نظر جهت حذف یافت نشد")
+            messagebox.showwarning(
+                "توجه",
+                "رکورد مورد نظر جهت حذف یافت نشد."
+            )
 
 
     def onclick_update(self):
